@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无障碍步道检索</title>
+<link rel="stylesheet" href="/static/desk.css">
+<script defer src="/static/desk.js"></script>
+</head>
+<body><div class="desk">
+  <aside class="rail">
+    <a href="/" class="brand">OPEN / TRAIL</a>
+    <nav id="module-links" aria-label="业务模块"><button type="button" data-stage="0">通行需求</button>
+<button type="button" data-stage="1">路况版本</button>
+<button type="button" data-stage="2">步道连通</button>
+<button type="button" data-stage="3">障碍筛查</button>
+<button type="button" data-stage="4">路线排序</button>
+<button type="button" data-stage="5">通行说明</button></nav>
+  </aside>
+  <div class="work">
+    <header class="mast">
+      <div><p class="eyebrow">景区无障碍热线坐席</p><h1>无障碍步道检索</h1></div>
+      <form id="form" class="controls">
+        <label>业务场景<select id="scenario" disabled></select></label>
+        <button id="run" type="submit" disabled>执行回放</button>
+        <a id="download" download hidden>导出证据</a>
+      </form>
+    </header>
+    <main class="content"><dl class="kpis" id="metrics" aria-label="阶段指标"></dl>
+<section class="panel primary" aria-labelledby="stage-title">
+  <header><h2 id="stage-title">回放结果</h2><p id="stage-summary" class="stage-summary"></p></header>
+  <div id="records"></div>
+</section>
+<section class="panel secondary" aria-labelledby="trace-title">
+  <h2 id="trace-title">通行筛查</h2>
+  <ol class="trace-list" id="trace-list"></ol>
+</section></main>
+    <footer class="statusbar">
+      <strong role="status" id="status">正在读取业务场景</strong>
+      <span id="case-name"></span><span id="run-id"></span><a href="/docs">接口文档</a>
+    </footer>
+  </div>
+</div></body>
+</html>
