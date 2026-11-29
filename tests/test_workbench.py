@@ -86,3 +86,49 @@ def test_stage_projection_discards_internal_fields():
     view = display_stage('key', '标签', private)
     assert 'private_match' not in view
     assert view['rows'] == [{'id': 'A', 'title': '公开', 'detail': '依据', 'value': 1}]
+
+
+def test_timed_scenarios_publish_timing_evidence():
+    for identifier in ('timed_wait', 'timed_uncovered', 'timed_late_arrival',
+                       'timed_announcement', 'timed_before_notice'):
+        payload = replay(identifier)
+        stages = {stage['key']: stage for stage in payload['stages']}
+        assert stages['access_profile']['rows'][-1]['id'] == 'pace'
+        screen = stages['barrier_screen']
+        assert '可通行' in screen['metrics']
+        assert '未发布公告不入回放' in screen['metrics']
+
+
+def test_later_announcement_changes_new_timepoint_only():
+    later = replay('timed_announcement')
+    earlier = replay('timed_before_notice')
+    screen_later = next(s for s in later['stages'] if s['key'] == 'barrier_screen')
+    screen_earlier = next(s for s in earlier['stages'] if s['key'] == 'barrier_screen')
+    # 后发公告在早先时点不可见，回放结果不同。
+    assert screen_later['metrics']['未发布公告不入回放'] == 0
+    assert screen_earlier['metrics']['未发布公告不入回放'] > 0
+    assert screen_later['rows'] != screen_earlier['rows']
+
+
+def test_routes_past_deadline_are_not_recommended():
+    payload = replay('timed_late_arrival')
+    stages = {stage['key']: stage for stage in payload['stages']}
+    screen = stages['barrier_screen']
+    assert screen['metrics'].get('超过最晚到达', 0) > 0
+    # 迟到路线不进推荐行；每行仍带逐段时刻。
+    late = [issue for row in screen['rows'] if row['id'] not in {'B1/B2', 'S1/S2'}
+            for issue in row['detail'].split('；') if '晚于最晚到达' in issue]
+    assert late
+    recommended = [row['id'] for row in stages['route_explanations']['rows']]
+    for identifier in recommended:
+        assert all(identifier not in row['id'] for row in screen['rows']
+                   if '晚于最晚到达' in row['detail'])
+
+
+def test_tradeoff_is_disclosed_when_margin_and_ease_disagree():
+    payload = replay('timed_wait')
+    stages = {stage['key']: stage for stage in payload['stages']}
+    summary = stages['route_explanations']['summary']
+    assert '余量首选' in summary and '代价' not in summary
+    ids = [row['id'] for row in stages['route_explanations']['rows']]
+    assert '余量取舍' in ids

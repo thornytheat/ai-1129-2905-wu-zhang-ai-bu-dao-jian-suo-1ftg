@@ -29,6 +29,87 @@
       "judgments": {}
     },
     {
+      "id": "timed_wait",
+      "label": "南门至观鸟栈台 · 遮蔽等候",
+      "origin": "SOUTH",
+      "goal": "BIRD",
+      "device": "manual",
+      "budget": 740,
+      "when": "2026-11-29T11:36:00+08:00",
+      "depart": "2026-11-29T11:36:00+08:00",
+      "latest_arrival": "2026-11-29T12:20:00+08:00",
+      "max_wait": 900,
+      "wait_needs_shelter": true,
+      "judgments": {
+        "W1/W2": 3,
+        "G1/G2": 2
+      }
+    },
+    {
+      "id": "timed_uncovered",
+      "label": "南门至观鸟栈台 · 无遮蔽岔口",
+      "origin": "SOUTH",
+      "goal": "BIRD",
+      "device": "manual",
+      "budget": 740,
+      "when": "2026-11-29T11:41:00+08:00",
+      "depart": "2026-11-29T11:41:00+08:00",
+      "latest_arrival": "2026-11-29T12:30:00+08:00",
+      "max_wait": 900,
+      "wait_needs_shelter": true,
+      "judgments": {
+        "W1/W2": 3
+      }
+    },
+    {
+      "id": "timed_late_arrival",
+      "label": "南门至观鸟栈台 · 到达余量取舍",
+      "origin": "SOUTH",
+      "goal": "BIRD",
+      "device": "manual",
+      "budget": 740,
+      "when": "2026-11-29T09:00:00+08:00",
+      "depart": "2026-11-29T09:00:00+08:00",
+      "latest_arrival": "2026-11-29T09:15:00+08:00",
+      "max_wait": 900,
+      "wait_needs_shelter": true,
+      "judgments": {
+        "P1/P2": 3,
+        "W1/W2": 2,
+        "G1/G2": 1
+      }
+    },
+    {
+      "id": "timed_announcement",
+      "label": "南门至观鸟栈台 · 公告更新后重算",
+      "origin": "SOUTH",
+      "goal": "BIRD",
+      "device": "manual",
+      "budget": 740,
+      "when": "2026-11-29T11:30:00+08:00",
+      "depart": "2026-11-29T11:30:00+08:00",
+      "latest_arrival": "2026-11-29T12:30:00+08:00",
+      "max_wait": 1800,
+      "wait_needs_shelter": true,
+      "judgments": {
+        "W1/W2": 3
+      }
+    },
+    {
+      "id": "timed_before_notice",
+      "label": "南门至观鸟栈台 · 公告发布前回放",
+      "origin": "SOUTH",
+      "goal": "BIRD",
+      "device": "manual",
+      "budget": 740,
+      "when": "2026-11-29T10:50:00+08:00",
+      "depart": "2026-11-29T10:50:00+08:00",
+      "latest_arrival": "2026-11-29T12:30:00+08:00",
+      "max_wait": 1800,
+      "wait_needs_shelter": true,
+      "judgments": {}
+    },
+    {
       "id": "return",
       "label": "观鸟栈台返南门 · 电动轮椅",
       "origin": "BIRD",
@@ -261,6 +342,27 @@
       "from": "2026-11-29T13:00:00+08:00",
       "until": "2026-11-29T18:00:00+08:00",
       "reason": "台面测高"
+    },
+    {
+      "edge": "G2",
+      "issued": "2026-11-29T11:00:00+08:00",
+      "from": "2026-11-29T11:40:00+08:00",
+      "until": "2026-11-29T11:48:00+08:00",
+      "reason": "花园段短时洒水"
+    },
+    {
+      "edge": "W1",
+      "issued": "2026-11-29T09:00:00+08:00",
+      "from": "2026-11-29T11:38:00+08:00",
+      "until": "2026-11-29T11:44:00+08:00",
+      "reason": "柳荫岔口短时清障"
+    },
+    {
+      "edge": "F1",
+      "issued": "2026-11-29T11:15:00+08:00",
+      "from": "2026-11-29T11:42:00+08:00",
+      "until": "2026-11-29T11:46:00+08:00",
+      "reason": "花园岔口临时围挡"
     }
   ]
 }

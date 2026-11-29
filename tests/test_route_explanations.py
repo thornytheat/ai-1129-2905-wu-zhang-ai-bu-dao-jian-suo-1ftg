@@ -11,7 +11,14 @@ def test_duplicate_not_awarded_twice(): assert quality({'a':3,'b':2},['a','a'],2
 
 def test_second_position_is_discounted(): assert quality({'a':3},['b','a'],2)['ndcg']==pytest.approx(.6309297536)
 
-def test_filter_distinct_from_unreachable(): assert outcome([],{ 'foo':['窄']},1)=='查到路线，均触发通行限制'
+def test_filter_distinct_from_unreachable(): assert outcome([],{ 'foo':['窄']},1).startswith('查到路线，均触发通行限制')
+
+def test_blocked_reason_names_a_route_and_issue():
+    text = outcome([], {'A/B': ['窄', '封闭']}, 1)
+    assert 'A/B' in text and '窄' in text
+
+def test_no_candidate_route_is_reported_as_unreachable():
+    assert outcome([], {}, 0) == '当前入口、终点和距离范围内无路线'
 
 def test_labeled_known_miss(): assert quality({'a':1},['b'],10)['ndcg']==0
 
